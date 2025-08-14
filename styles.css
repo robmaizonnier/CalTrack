@@ -1,0 +1,44 @@
+/* Sleek dark style for CalTrack (GitHub Pages ready) */
+:root{
+  --bg:#0b1020; --panel:#0f172a; --muted:#94a3b8; --text:#e2e8f0;
+  --acc:#38bdf8; --danger:#ef4444; --ring: 0 0 0 2px rgba(56,189,248,.35);
+  --radius:14px;
+}
+*{box-sizing:border-box} html,body{height:100%}
+body{
+  margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(1200px 800px at 10% -10%, #0c172f 0%, var(--bg) 45%);
+  color:var(--text);
+}
+.app-header{position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between;
+  padding:12px clamp(12px,3vw,32px); backdrop-filter: blur(10px); background: rgba(11,16,32,.6); border-bottom:1px solid #1e293b;}
+.brand{display:flex; align-items:center; gap:10px;} .logo{font-size:20px; filter: drop-shadow(0 0 12px rgba(56,189,248,.3));}
+.title{font-weight:700; letter-spacing:.3px} .nav{display:flex; gap:8px}
+.tab-btn{background:transparent; border:1px solid #233048; color:var(--text); padding:8px 12px; border-radius:10px; cursor:pointer;}
+.tab-btn.active{background:#15203a; border-color:#2b3c5c}
+main{max-width:980px; margin:16px auto; padding:0 clamp(12px,3vw,32px);}
+.card{background: linear-gradient(180deg, #0f172a 0%, #0b1327 100%); border:1px solid #1f2a44; border-radius: var(--radius);
+  padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.03); margin-bottom:16px;}
+h2{margin:0 0 12px 0; font-size:18px;}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;} @media (max-width:720px){ .grid{grid-template-columns:1fr;} }
+label{display:flex; flex-direction:column; gap:6px; font-size:14px;}
+input[type="text"], input[type="number"], input[type="datetime-local"], select{
+  background:#0b1428; border:1px solid #223150; color:var(--text); border-radius:10px; padding:10px 12px; outline:none;}
+input:focus, select:focus{ box-shadow: var(--ring); border-color:#375684;}
+label.file input{display:block; padding:8px; border-radius:10px; background:#0b1428; border:1px dashed #223150; color:var(--muted);}
+.actions{display:flex; gap:10px; justify-content:flex-end; margin-top:8px;}
+button{appearance:none; border:none; border-radius:10px; padding:10px 14px; cursor:pointer; background:#1b2a49; color:var(--text);}
+button.primary{ background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%); color:white; }
+button.ghost{ background:#12203d; border:1px solid #223150;}
+button.danger{ background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); color:white;}
+.preview{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;} .preview img{max-height:120px; border-radius:10px; border:1px solid #223150;}
+.totals{display:flex; gap:18px; justify-content:space-between; text-align:center;} .kpi-label{font-size:12px; color:var(--muted);} .kpi{font-size:22px; font-weight:700;}
+#entries{display:flex; flex-direction:column; gap:8px;}
+.entry{display:grid; grid-template-columns: 64px 1fr auto; gap:12px; align-items:center; padding:10px; border:1px solid #1f2a44; border-radius:12px; background:#0b1428;}
+.entry .thumb{width:64px; height:64px; border-radius:8px; background:#0a1020; display:flex; align-items:center; justify-content:center; font-size:12px; color:#64748b; border:1px solid #1f2a44; overflow:hidden;}
+.entry .thumb img{width:100%; height:100%; object-fit:cover;}
+.entry .meta{display:flex; flex-direction:column; gap:4px;} .entry .meta .desc{font-weight:600;} .entry .meta .sub{font-size:12px; color:var(--muted);}
+.entry .cal{font-weight:700;} .entry .row-actions{display:flex; gap:6px;}
+.app-footer{max-width:980px; margin:24px auto; padding:0 clamp(12px,3vw,32px) 40px; color:var(--muted);} .data-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+.import-btn{position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px; padding:10px 14px; background:#12203d; border:1px solid #223150; border-radius:10px; cursor:pointer;}
+.import-btn input{position:absolute; inset:0; opacity:0; cursor:pointer;} .muted{color:var(--muted); font-size:13px;} .hidden{display:none !important;}

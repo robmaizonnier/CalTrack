@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CalTrack — Simple Calorie Tracker</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">🔥</div>
+      <div class="title">CalTrack</div>
+    </div>
+    <nav class="nav">
+      <button class="tab-btn active" data-tab="log">Log</button>
+      <button class="tab-btn" data-tab="stats">Trends</button>
+      <button class="tab-btn" data-tab="data">Data</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-log" class="tab active">
+      <form id="entry-form" class="card">
+        <h2>Add a meal or drink</h2>
+        <div class="grid">
+          <label class="file">
+            <span>Photo (optional)</span>
+            <input id="photo" type="file" accept="image/*" capture="environment">
+          </label>
+          <label>
+            <span>Description</span>
+            <input id="desc" type="text" placeholder="e.g., Chicken salad, flat white, banana" autocomplete="off">
+          </label>
+          <label>
+            <span>Calories</span>
+            <input id="calories" type="number" inputmode="decimal" placeholder="auto-estimated" min="0">
+          </label>
+          <label>
+            <span>Meal type</span>
+            <select id="mealType">
+              <option value="unspecified">—</option>
+              <option>breakfast</option>
+              <option>lunch</option>
+              <option>dinner</option>
+              <option>snack</option>
+              <option>drink</option>
+            </select>
+          </label>
+          <label>
+            <span>Date & time</span>
+            <input id="timestamp" type="datetime-local">
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" id="estimate" class="ghost">Estimate</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+        <div id="preview" class="preview"></div>
+      </form>
+
+      <section class="card">
+        <div class="totals">
+          <div>
+            <div class="kpi-label">Today</div>
+            <div class="kpi" id="kpi-today">0</div>
+          </div>
+          <div>
+            <div class="kpi-label">7‑day avg</div>
+            <div class="kpi" id="kpi-7d">0</div>
+          </div>
+          <div>
+            <div class="kpi-label">30‑day avg</div>
+            <div class="kpi" id="kpi-30d">0</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recent entries</h2>
+        <div id="entries"></div>
+      </section>
+    </section>
+
+    <section id="tab-stats" class="tab">
+      <section class="card">
+        <h2>Calories per day (last 30 days)</h2>
+        <canvas id="chartDaily" height="120"></canvas>
+      </section>
+      <section class="card">
+        <h2>By meal type (last 30 days)</h2>
+        <canvas id="chartByMeal" height="120"></canvas>
+      </section>
+      <section class="card">
+        <h2>Rolling 7‑day average</h2>
+        <canvas id="chartMovingAvg" height="120"></canvas>
+      </section>
+    </section>
+
+    <section id="tab-data" class="tab">
+      <section class="card">
+        <h2>Export / Import</h2>
+        <div class="data-actions">
+          <button id="exportJson">Export JSON</button>
+          <button id="exportCsv">Export CSV</button>
+          <label class="import-btn">
+            <input id="importJson" type="file" accept=".json,application/json">
+            Import JSON
+          </label>
+          <button id="clearAll" class="danger">Clear all data</button>
+        </div>
+        <p class="muted">Your data is saved privately in your browser (local storage). Export regularly if you switch devices.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Built to be fast, private, and offline‑friendly. <span id="pwaStatus"></span></small>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').then(() => {
+          document.getElementById('pwaStatus').textContent = '✓ offline ready';
+        }).catch(() => {
+          document.getElementById('pwaStatus').textContent = '';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
